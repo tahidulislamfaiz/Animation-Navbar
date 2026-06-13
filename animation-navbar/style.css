@@ -1,0 +1,106 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(rgb(117, 121, 194), rgb(64, 158, 182), rgb(142, 76, 148));
+}
+
+nav {
+    background-color: #fff;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    border-radius: 5px;
+    box-shadow: 0 8px 10px rgb(245, 2, 2);
+    color: black;
+    overflow-x: hidden;
+    transition: width 0.6s linear;
+
+}
+
+nav.active {
+    width: 450px;
+}
+
+nav.active ul {
+    width: 100%;
+}
+
+nav ul li {
+    transform: rotateX('0deg');
+    opacity: 0;
+    transition: transform 0.6s linear, width 0.6 linear;
+}
+
+nav ul a {
+    text-decoration: none;
+    position: relative;
+    margin: 0 10px;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    width: 0;
+    transition: width 0.6s linear;
+}
+
+nav.active ul li {
+    opacity: 1;
+    transform: rotateY('360deg');
+}
+
+.icone {
+    position: relative;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    background: none;
+}
+
+.icone:focus {
+    outline: 0;
+}
+
+.icone .line {
+    position: absolute;
+    background-color: #ff0000;
+    height: 2px;
+    width: 20px;
+    top: 10px;
+    left: 5px;
+    transition: transform 0.6s linear;
+}
+
+.icone .line2 {
+    top: auto;
+    bottom: 10px;
+}
+
+nav.active .icone .line1 {
+    transform: rotate(-765deg)translateY(5.5px);
+}
+
+nav.active .icone .line2 {
+    transform: rotate(765deg)translateY(-5.5px);
+}
